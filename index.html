@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>도담도담 일일 소통 알림장</title>
+    <style>
+        :root {
+            --primary-color: #4a90e2;
+            --secondary-color: #f5a623;
+            --bg-color: #f9f9fb;
+            --text-color: #333;
+        }
+        body {
+            font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            margin: 0;
+            padding: 15px;
+            line-height: 1.6;
+        }
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: #fff;
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+        }
+        h1 {
+            text-align: center;
+            color: var(--primary-color);
+            font-size: 24px;
+            margin-bottom: 5px;
+        }
+        .subtitle {
+            text-align: center;
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 20px;
+        }
+        .meta-info {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        .meta-info input {
+            flex: 1;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 15px;
+        }
+        .section {
+            border: 2px solid #eef2f5;
+            border-radius: 12px;
+            padding: 15px;
+            margin-bottom: 20px;
+        }
+        .section.home { border-color: #e3f2fd; }
+        .section.school { border-color: #fff3e0; }
+        
+        .section-title {
+            font-size: 18px;
+            font-weight: bold;
+            margin-top: 0;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .section.home .section-title { color: #1e88e5; }
+        .section.school .section-title { color: #fb8c00; }
+
+        .question {
+            margin-bottom: 15px;
+        }
+        .question-label {
+            font-weight: bold;
+            display: block;
+            margin-bottom: 8px;
+            font-size: 15px;
+        }
+        .options {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 8px;
+        }
+        .options label {
+            background: #f8f9fa;
+            padding: 10px;
+            border-radius: 8px;
+            border: 1px solid #e9ecef;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 14px;
+        }
+        .options input[type="checkbox"], .options input[type="radio"] {
+            width: 18px;
+            height: 18px;
+        }
+        textarea, input[type="text"].full-input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            box-sizing: border-box;
+            font-size: 14px;
+            margin-top: 5px;
+            font-family: inherit;
+        }
+        .btn-group {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+        }
+        button {
+            flex: 1;
+            padding: 12px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        .btn-copy { background-color: #4a90e2; color: white; }
+        .btn-print { background-color: #343a40; color: white; }
+        
+        @media print {
+            body { background: white; padding: 0; }
+            .container { box-shadow: none; padding: 0; }
+            .btn-group { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container" id="notice-board">
+    <h1>🏫 도담도담 소통 알림장</h1>
+    <div class="subtitle">가정과 학교를 잇는 따뜻한 한 줄</div>
+
+    <div class="meta-info">
+        <input type="text" id="studentName" placeholder="학생 이름 입력">
+        <input type="date" id="infoDate">
+    </div>
+
+    <div class="section home">
+        <div class="section-title">☀️ [가정 ➡️ 학교] 등교 시 확인</div>
+        
+        <div class="question">
+            <span class="question-label">1. 오늘 아이 컨디션은 어떤가요?</span>
+            <div class="options">
+                <label><input type="radio" name="condition" value="좋음"> 😊 좋아요</label>
+                <label><input type="radio" name="condition" value="보통"> 😐 평소와 비슷</label>
+                <label><input type="radio" name="condition" value="피곤"> 🥱 처지거나 피곤</label>
+                <label><input type="radio" name="condition" value="아픔"> 🤒 아프거나 불편</label>
+            </div>
+        </div>
+
+        <div class="question">
+            <span class="question-label">2. 오늘 먹여야 할 약이 있나요?</span>
+            <div class="options">
+                <label><input type="checkbox" id="med-lunch"> 점심 식사 후 약</label>
+                <label><input type="checkbox" id="med-need"> 필요 시 복용(경련 등)</label>
+            </div>
+            <input type="text" class="full-input" id="med-memo" placeholder="투약 주의사항이나 용량을 적어주세요.">
+        </div>
+
+        <div class="question">
+            <span class="question-label">3. 가정 요청 및 전달사항</span>
+            <textarea id="home-memo" rows="2" placeholder="어제 잠자리 상태나 교사가 알아야 할 내용을 적어주세요."></textarea>
+        </div>
+    </div>
+
+    <div class="section school">
+        <div class="section-title">🌙 [학교 ➡️ 가정] 하교 시 확인</div>
+        
+        <div class="question">
+            <span class="question-label">1. 오늘 학교에서의 기분/컨디션</span>
+            <div class="options">
+                <label><input type="radio" name="sch-condition" value="좋음"> 😄 기분 최고</label>
+                <label><input type="radio" name="sch-condition" value="보통"> 😐 무난히 지냄</label>
+                <label><input type="radio" name="sch-condition" value="피곤"> 💤 졸려 하거나 처짐</label>
+                <label><input type="radio" name="sch-condition" value="특이사항"> 🚨 컨디션 기복 있음</label>
+            </div>
+        </div>
+
+        <div class="question">
+            <span class="question-label">2. 식사 및 대소변 상태</span>
+            <div class="options">
+                <label><input type="checkbox" id="eat-all"> 🍱 급식 다 먹음</label>
+                <label><input type="checkbox" id="eat-half"> 🍱 절반만 먹음</label>
+                <label><input type="checkbox" id="toilet-urine"> 🚽 소변 양호</label>
+                <label><input type="checkbox" id="toilet-stool"> 💩 대변 봄</label>
+            </div>
+        </div>
+
+        <div class="question">
+            <span class="question-label">3. 🚨 급히 보내주셔야 할 준비물</span>
+            <div class="options">
+                <label><input type="checkbox" id="need-diaper"> 기저귀 / 물티슈</label>
+                <label><input type="checkbox" id="need-clothes"> 여벌 옷</label>
+                <label><input type="checkbox" id="need-toothbrush"> 칫솔 / 치약</label>
+                <label><input type="checkbox" id="need-etc"> 기타 준비물</label>
+            </div>
+            <input type="text" class="full-input" id="need-memo" placeholder="기타 준비물 세부 내용을 적어주세요.">
+        </div>
+
+        <div class="question">
+            <span class="question-label">4. 담임교사 일과 한마디</span>
+            <textarea id="school-memo" rows="3" placeholder="오늘 아이의 칭찬할 점이나 특이 활동을 적어주세요."></textarea>
+        </div>
+    </div>
+
+    <div class="btn-group">
+        <button class="btn-copy" onclick="copyToClipboard()">📋 텍스트로 복사하기</button>
+        <button class="btn-print" onclick="window.print()">🖨️ 인쇄 / PDF 저장</button>
+    </div>
+</div>
+
+<script>
+    // 오늘 날짜 기본 세팅
+    document.getElementById('infoDate').value = new Date().toISOString().substring(0, 10);
+
+    // 작성된 내용을 텍스트로 예쁘게 복사해주는 기능 (카톡 전송용)
+    function copyToClipboard() {
+        const name = document.getElementById('studentName').value || '우리 아이';
+        const date = document.getElementById('infoDate').value;
+        
+        let text = `🏫 [도담도담 알림장] ${date} (${name})\n\n`;
+        
+        // 가정 상황
+        text += `☀️ [가정->학교 소통]\n`;
+        const cond = document.querySelector('input[name="condition"]:checked');
+        text += `- 컨디션: ${cond ? cond.value : '미선택'}\n`;
+        if(document.getElementById('med-lunch').checked) text += `- 점심약 복용 요청\n`;
+        if(document.getElementById('med-need').checked) text += `- 필요시 약 복용 요청\n`;
+        if(document.getElementById('med-memo').value) text += `- 약 메모: ${document.getElementById('med-memo').value}\n`;
+        if(document.getElementById('home-memo').value) text += `- 가정 메시지: ${document.getElementById('home-memo').value}\n\n`;
+        
+        // 학교 상황
+        text += `🌙 [학교->가정 소통]\n`;
+        const schCond = document.querySelector('input[name="sch-condition"]:checked');
+        text += `- 학교 기분: ${schCond ? schCond.value : '미선택'}\n`;
+        if(document.getElementById('eat-all').checked) text += `- 급식 다 먹음\n`;
+        if(document.getElementById('eat-half').checked) text += `- 급식 절반 먹음\n`;
+        if(document.getElementById('toilet-urine').checked) text += `- 소변 양호\n`;
+        if(document.getElementById('toilet-stool').checked) text += `- 대변 봄\n`;
+        
+        // 준비물
+        let needs = [];
+        if(document.getElementById('need-diaper').checked) needs.push('기저귀/물티슈');
+        if(document.getElementById('need-clothes').checked) needs.push('여벌옷');
+        if(document.getElementById('need-toothbrush').checked) needs.push('칫솔/치약');
+        if(needs.length > 0) text += `- 필요한 준비물: ${needs.join(', ')}\n`;
+        if(document.getElementById('need-memo').value) text += `- 준비물 메모: ${document.getElementById('need-memo').value}\n`;
+        
+        if(document.getElementById('school-memo').value) text += `- 선생님 한마디: ${document.getElementById('school-memo').value}\n`;
+
+        navigator.clipboard.writeText(text).then(() => {
+            alert('알림장 내용이 복사되었습니다! 카카오톡이나 메시지 창에 [붙여넣기] 해주세요.');
+        }).catch(err => {
+            alert('복사 실패, 직접 드래그해 복사해주세요.');
+        });
+    }
+</script>
+
+</body>
+</html>
